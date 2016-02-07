@@ -1,9 +1,11 @@
 - [`[POST]` `/api/v1/authenticate`](https://github.com/jsdecena/baseapp/wiki/Authenticate) - Retrieve your JWT token
 
-- [`[GET]` `/api/v1/users`](https://github.com/jsdecena/baseapp/wiki/Retrieve-All-Users) - Fetch all users in the database
+- [`[GET]` `/api/v1/user`](https://github.com/jsdecena/baseapp/wiki/Retrieve-All-Users) - Fetch all users in the database
 
-- `[POST]` `/api/v1/users` - Create a user
+- [`[GET]` `/api/v1/user/1`](https://github.com/jsdecena/baseapp/wiki/Fetch-user) - Get the specific user
 
-- `[PUT]` `/api/v1/users/:id` - Update a user [fields: name, email, password]
+- `[POST]` `/api/v1/user` - Create a user
 
-- `[DELETE]` `/api/v1/users/:id` - Deletes a user
+- `[PUT]` `/api/v1/user/:id` - Update a user [fields: name, email, password]
+
+- `[DELETE]` `/api/v1/user/:id` - Deletes a user
