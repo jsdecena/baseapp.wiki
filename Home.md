@@ -1,1 +1,1 @@
-Welcome to the baseapp wiki!
+[Check out the API endpoints!](https://github.com/jsdecena/baseapp/wiki/API-ENDPOINTS)
