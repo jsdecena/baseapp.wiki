@@ -4,7 +4,7 @@ Checkout the `API` endpoints for this app
 
 - [`[GET]` `/api/v1/user`](https://github.com/jsdecena/baseapp/wiki/Retrieve-All-Users) - Fetch all users in the database
 
-- [`[GET]` `/api/v1/user/1`](https://github.com/jsdecena/baseapp/wiki/Fetch-single-user) - Get the specific user
+- [`[GET]` `/api/v1/user/1`](https://github.com/jsdecena/baseapp/wiki/Fetch-a-user) - Get the specific user
 
 - [`[POST]` `/api/v1/user`](https://github.com/jsdecena/baseapp/wiki/Create-a-user) - Create a user
 
