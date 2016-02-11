@@ -8,4 +8,4 @@
 
 - [`[PUT]` `/api/v1/user/:id`](https://github.com/jsdecena/baseapp/wiki/Update-a-user) - Update a user [fields: name, email, password]
 
-- `[DELETE]` `/api/v1/user/:id` - Deletes a user
+- [`[DELETE]` `/api/v1/user/:id`](https://github.com/jsdecena/baseapp/wiki/Delete-a-user) - Deletes a user
