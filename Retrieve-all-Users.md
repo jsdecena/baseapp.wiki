@@ -1,7 +1,4 @@
-To retrieve all the users, make a `GET` call in postman app with the endpoint `api/v1/user` but this time, you have to supply the token we generated from the authentication. 
-
-Under the headers tab, your key should be `Authorization` and the value should be `Bearer {the generated token}`
-
+To retrieve all the users, make a **GET** call in postman app with the endpoint `api/v1/user`
 #### Request ####
 
 ```curl
