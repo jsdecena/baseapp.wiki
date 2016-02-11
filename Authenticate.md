@@ -1,41 +1,22 @@
-To retrieve your token, create a post call (use [postman](https://www.getpostman.com/)) on the `api/v1/authenticate` with the `email` and `password` of the user as your post data. 
+To retrieve your token, create a post call (use [postman](https://www.getpostman.com/)) on the **`api/v1/authenticate`** with the **`email`** and **`password`** of the user as your post data. 
 
 This will be used in retrieving data from your website which is protected by the JWT. For our example, your user information is very crucial and you do not want anyone in public to just access it so we protected it with a JWT or json web token. 
 
-To do that, do a post in postman app:
+#### Request ####
 
-![jwt](http://i.imgur.com/yIyQAkQ.png) 
+```curl
+curl -X POST 
+-H "Cache-Control: no-cache"
+-H "Content-Type: multipart/form-data"
+-F "email=admin@admin.com"
+-F "password=Testing123"
+"http://localhost:8002/api/v1/authenticate"
+```
 
-Or in PHP
+#### Response ####
 
-```php
-<?php
-
-$curl = curl_init();
-
-curl_setopt_array($curl, array(
-  CURLOPT_URL => "http://example.com/api/v1/authenticate",
-  CURLOPT_RETURNTRANSFER => true,
-  CURLOPT_ENCODING => "",
-  CURLOPT_MAXREDIRS => 10,
-  CURLOPT_TIMEOUT => 30,
-  CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-  CURLOPT_CUSTOMREQUEST => "POST",
-  CURLOPT_POSTFIELDS => http_build_query(['email' => 'admin@admin.com, 'password' => 'Testing123']),
-  CURLOPT_HTTPHEADER => array(
-    "cache-control: no-cache",
-    "content-type: application/x-www-form-urlencoded"
-  ),
-));
-
-$response = curl_exec($curl);
-$err = curl_error($curl);
-
-curl_close($curl);
-
-if ($err) {
-  echo "cURL Error #:" . $err;
-} else {
-  echo $response;
+```json
+{
+  "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOjEsImlzcyI6Imh0dHA6XC9cL2xvY2FsaG9zdDo4MDAyXC9hcGlcL3YxXC9hdXRoZW50aWNhdGUiLCJpYXQiOjE0NTUxNjYwNDcsImV4cCI6MTQ1NTE2OTY0NywibmJmIjoxNDU1MTY2MDQ3LCJqdGkiOiJlOTJmMzQ5YWY5MmFmNzA2ZDdkZTg2ZjQwNGFkMWFiZCJ9.h7iL9UT3DgUNq33ubHBs3uFiGSAjDeV9puVD6p84DRo"
 }
 ```
