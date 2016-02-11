@@ -1,33 +1,41 @@
 Almost the same with fetching all users, make a `get` request in this endpoint `/api/v1/user/1` to retrieve the specific user info. [Remember] Append the {user_id} in the end of the url and add the `Authorization Bearer {token}` in the header.
 
-![get specific user](http://i.imgur.com/DyHyO58.png)
+#### Request ####
 
-```php
-<?php
+```curl
+curl -X GET 
+-H "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOjEsImlzcyI6Imh0dHA6XC9cL2xvY2FsaG9zdDo4MDAyXC9hcGlcL3YxXC9hdXRoZW50aWNhdGUiLCJpYXQiOjE0NTUxNjYwNDcsImV4cCI6MTQ1NTE2OTY0NywibmJmIjoxNDU1MTY2MDQ3LCJqdGkiOiJlOTJmMzQ5YWY5MmFmNzA2ZDdkZTg2ZjQwNGFkMWFiZCJ9.h7iL9UT3DgUNq33ubHBs3uFiGSAjDeV9puVD6p84DRo" 
+-H "Cache-Control: no-cache" 
+"http://localhost:8002/api/v1/user"
+```
 
-$curl = curl_init();
+#### Response ####
 
-curl_setopt_array($curl, array(
-  CURLOPT_URL => "http://example.com/api/v1/user/1",
-  CURLOPT_RETURNTRANSFER => true,
-  CURLOPT_ENCODING => "",
-  CURLOPT_MAXREDIRS => 10,
-  CURLOPT_TIMEOUT => 30,
-  CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-  CURLOPT_CUSTOMREQUEST => "GET",
-  CURLOPT_HTTPHEADER => array(
-    "authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOjEsImlzcyI6Imh0dHA6XC9cL2xvY2FsaG9zdDo4MDAwXC9hcGlcL3YxXC9hdXRoZW50aWNhdGUiLCJpYXQiOjE0NTQ4MTQ5MDUsImV4cCI6MTQ1NDgxODUwNSwibmJmIjoxNDU0ODE0OTA1LCJqdGkiOiIyY2QxNDJiYzQ3YWNhMTA2ZjkxNzExY2JlNDViOGEwMSJ9.WrondixdPRu_bME01EjXwBeTf1ADXhKFf0D2ZM4qNmg",
-    "cache-control: no-cache",
-  ),
-));
-
-$response = curl_exec($curl);
-$err = curl_error($curl);
-
-curl_close($curl);
-
-if ($err) {
-  echo "cURL Error #:" . $err;
-} else {
-  echo $response;
+```json
+{
+  "total": 2,
+  "per_page": 10,
+  "current_page": 1,
+  "last_page": 1,
+  "next_page_url": null,
+  "prev_page_url": null,
+  "from": 1,
+  "to": 2,
+  "data": [
+    {
+      "id": 1,
+      "name": "John Admin Doe",
+      "email": "admin@admin.com",
+      "created_at": "2016-02-06 17:05:37",
+      "updated_at": "2016-02-07 00:28:56"
+    },
+    {
+      "id": 2,
+      "name": "Jake Employee Doe",
+      "email": "employee@employee.com",
+      "created_at": "2016-02-06 17:05:37",
+      "updated_at": "2016-02-07 00:29:08"
+    }
+  ]
 }
+```
