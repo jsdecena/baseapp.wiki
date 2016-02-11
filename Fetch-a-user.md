@@ -1,5 +1,4 @@
-Almost the same with fetching all users, make a `get` request in this endpoint `/api/v1/user/1` to retrieve the specific user info. **[Remember]** Append the `{user_id}` in the end of the url and add the **`Authorization Bearer {token}`** in the header.
-
+Almost the same with fetching all users, make a **GET** request in this endpoint `/api/v1/user/1` to retrieve the specific user info. 
 #### Request ####
 
 ```curl
