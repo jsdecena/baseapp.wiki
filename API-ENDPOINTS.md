@@ -6,6 +6,6 @@
 
 - [`[POST]` `/api/v1/user`](https://github.com/jsdecena/baseapp/wiki/Create-a-user) - Create a user
 
-- `[PUT]` `/api/v1/user/:id` - Update a user [fields: name, email, password]
+- [`[PUT]` `/api/v1/user/:id`](https://github.com/jsdecena/baseapp/wiki/Update-a-user) - Update a user [fields: name, email, password]
 
 - `[DELETE]` `/api/v1/user/:id` - Deletes a user
