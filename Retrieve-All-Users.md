@@ -2,12 +2,18 @@ To retrieve all the users, make a `get` call in postman app with the endpoint `a
 
 Under the headers tab, your key should be `Authorization` and the value should be `Bearer {the generated token}`
 
-![create user](http://i.imgur.com/FaH68Cb.png)
+#### Request ####
 
-The response will be a paginated results of your users:
-
+```curl
+curl -X GET 
+-H "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOjEsImlzcyI6Imh0dHA6XC9cL2xvY2FsaG9zdDo4MDAyXC9hcGlcL3YxXC9hdXRoZW50aWNhdGUiLCJpYXQiOjE0NTUxNjYwNDcsImV4cCI6MTQ1NTE2OTY0NywibmJmIjoxNDU1MTY2MDQ3LCJqdGkiOiJlOTJmMzQ5YWY5MmFmNzA2ZDdkZTg2ZjQwNGFkMWFiZCJ9.h7iL9UT3DgUNq33ubHBs3uFiGSAjDeV9puVD6p84DRo" 
+-H "Cache-Control: no-cache" 
+"http://localhost:8002/api/v1/user"
 ```
-json
+
+#### Response ####
+
+```json
 {
   "total": 2,
   "per_page": 10,
@@ -20,14 +26,14 @@ json
   "data": [
     {
       "id": 1,
-      "name": "John Doe",
+      "name": "John Admin Doe",
       "email": "admin@admin.com",
       "created_at": "2016-02-06 17:05:37",
       "updated_at": "2016-02-07 00:28:56"
     },
     {
       "id": 2,
-      "name": "Jake Doe",
+      "name": "Jake Employee Doe",
       "email": "employee@employee.com",
       "created_at": "2016-02-06 17:05:37",
       "updated_at": "2016-02-07 00:29:08"
